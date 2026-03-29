@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shield Guard – Phishing Detector</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#adc6ff",
+              "surface-variant": "#2d3449",
+              "on-error": "#690005",
+              "secondary-fixed-dim": "#ffb3ad",
+              "surface-container-lowest": "#060e20",
+              "outline-variant": "#424754",
+              "outline": "#8c909f",
+              "secondary": "#ffb3ad",
+              "surface": "#0b1326",
+              "on-secondary-fixed": "#410004",
+              "background": "#0b1326",
+              "on-surface": "#dae2fd",
+              "primary-fixed-dim": "#adc6ff",
+              "on-tertiary": "#00315d",
+              "inverse-on-surface": "#283044",
+              "surface-container": "#171f33",
+              "on-secondary": "#68000a",
+              "tertiary-fixed-dim": "#a4c9ff",
+              "primary": "#adc6ff",
+              "on-background": "#dae2fd",
+              "primary-container": "#4d8eff",
+              "on-secondary-container": "#ffaea8",
+              "surface-dim": "#0b1326",
+              "on-surface-variant": "#c2c6d6",
+              "secondary-container": "#a40217",
+              "surface-bright": "#31394d",
+              "inverse-surface": "#dae2fd",
+              "on-tertiary-fixed-variant": "#004883",
+              "surface-container-high": "#222a3d",
+              "on-primary-fixed": "#001a42",
+              "on-error-container": "#ffdad6",
+              "error": "#ffb4ab",
+              "surface-container-low": "#131b2e",
+              "tertiary": "#a4c9ff",
+              "primary-fixed": "#d8e2ff",
+              "tertiary-fixed": "#d4e3ff",
+              "on-primary-fixed-variant": "#004395",
+              "on-tertiary-container": "#002a51",
+              "on-secondary-fixed-variant": "#930013",
+              "inverse-primary": "#005ac2",
+              "tertiary-container": "#4c93e7",
+              "on-primary-container": "#00285d",
+              "error-container": "#93000a",
+              "on-primary": "#002e6a",
+              "surface-container-highest": "#2d3449",
+              "secondary-fixed": "#ffdad7",
+              "on-tertiary-fixed": "#001c39"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(34, 42, 61, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .phishing-glow {
+            box-shadow: 0 0 25px rgba(164, 2, 23, 0.4);
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(255, 179, 173, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body flex items-center justify-center min-h-screen">
+<!-- Extension Popup Container (380x520) -->
+<main class="w-[380px] h-[520px] bg-surface-container-lowest overflow-hidden relative border border-outline-variant/10 shadow-2xl flex flex-col">
+<!-- Subtle background decorative glow -->
+<div class="absolute -top-20 -right-20 w-48 h-48 bg-secondary-container/20 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-20 -left-20 w-48 h-48 bg-primary/10 rounded-full blur-[80px]"></div>
+<!-- 1️⃣ HEADER -->
+<header class="pt-6 pb-4 flex flex-col items-center z-10">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mb-3 phishing-glow">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">gpp_maybe</span>
+</div>
+<h1 class="font-headline font-extrabold text-xl tracking-tighter uppercase text-primary text-glow">Shield Guard</h1>
+<p class="text-on-surface-variant text-xs font-medium tracking-wide">Phishing Detection System</p>
+</header>
+<div class="px-5 space-y-4 flex-1 overflow-y-auto pb-8 z-10">
+<!-- 2️⃣ URL DISPLAY BAR -->
+<div class="w-full bg-surface-container-high/50 rounded-xl px-4 py-2.5 flex items-center gap-3 border border-outline-variant/10 glass-panel">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">link</span>
+<span class="text-on-surface-variant text-[11px] truncate font-mono">http://secure-login-bank.xyz/verify</span>
+</div>
+<!-- 3️⃣ RESULT CARD (Glassmorphism with Red Accent) -->
+<div class="glass-panel border-l-4 border-secondary rounded-xl p-4 phishing-glow bg-secondary-container/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary">warning</span>
+<h2 class="text-secondary font-extrabold text-sm tracking-tight">Status: PHISHING</h2>
+</div>
+<div class="flex items-center gap-6">
+<!-- 4️⃣ CONFIDENCE GAUGE -->
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-outline-variant/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="176" stroke-dashoffset="9" stroke-width="5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold text-secondary">94.8%</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest">Risk Score</span>
+<!-- 5️⃣ BADGES ROW -->
+<div class="flex gap-2">
+<span class="bg-primary-container/20 text-primary text-[9px] font-bold px-2 py-0.5 rounded-full border border-primary/20">ML Model</span>
+<span class="bg-secondary-container/40 text-secondary text-[9px] font-bold px-2 py-0.5 rounded-full border border-secondary/30">HIGH</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 6️⃣ AI EXPLANATION SECTION -->
+<div class="bg-surface-container/40 rounded-xl p-4 border border-outline-variant/5">
+<p class="text-[10px] font-bold uppercase text-primary tracking-widest mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">psychology</span> Why this is dangerous:
+                </p>
+<p class="text-on-surface-variant text-xs leading-relaxed">
+                    This domain uses a suspicious TLD and mimicry patterns common in credential harvesting attacks targeting financial institutions.
+                </p>
+</div>
+</div>
+<!-- 7️⃣ ACTION BUTTONS -->
+<footer class="p-5 bg-surface-container-low flex items-center gap-3 border-t border-outline-variant/10 mt-auto">
+<button class="flex-1 py-3 px-4 rounded-lg border border-outline-variant text-on-surface text-xs font-bold hover:bg-surface-container-high transition-colors active:scale-95">
+                Dismiss
+            </button>
+<button class="flex-[1.5] py-3 px-4 rounded-lg bg-secondary-container text-white text-xs font-bold shadow-lg shadow-secondary-container/20 hover:brightness-110 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">exit_to_app</span>
+                Leave Site
+            </button>
+</footer>
+<!-- Hidden navigation check: Transactional focus, hiding main nav shell as per hierarchy -->
+</main>
+</body></html>

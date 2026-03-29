@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-family: 'Material Symbols Outlined';
+}
+.glass-panel {
+    background: rgba(34, 42, 61, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.glass-panel-banner {
+    backdrop-filter: blur(16px);
+    background: linear-gradient(135deg, rgba(164, 2, 23, 0.9) 0%, rgba(147, 0, 10, 0.95) 100%);
+}
+.phishing-glow {
+    box-shadow: 0 0 25px rgba(164, 2, 23, 0.4);
+}
+.text-glow {
+    text-shadow: 0 0 8px rgba(255, 179, 173, 0.5);
+}
